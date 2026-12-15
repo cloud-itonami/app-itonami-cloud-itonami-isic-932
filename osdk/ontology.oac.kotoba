@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-932
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.amusementfacilityopscoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-932")
+  (:iri-base "https://itonami.cloud/ns/amusement-facility-ops-coordination#")
+
+  (class :amusement-facility-ops-coordination/FacilityVenue
+    (:extends [:kotoba/Resource])
+    (:implements [:amusement-facility-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :amusement-facility-ops-coordination/entityId)
+    (:required [:amusement-facility-ops-coordination/entityId :amusement-facility-ops-coordination/venueName :amusement-facility-ops-coordination/venueCode :amusement-facility-ops-coordination/capacity :amusement-facility-ops-coordination/operatingHours :amusement-facility-ops-coordination/isVerified :amusement-facility-ops-coordination/lastVerifiedAt])
+    (:invariant "No operation may execute unless all three governor checks pass; facility must be verified, effect must be a proposal, and the operation must")
+    (:meaning "Enforces three HARD permanent checks: facility-unverified, effect-not-propose, and scope-exclusion before any operation proceeds."))
+
+  (class :amusement-facility-ops-coordination/BookingSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:amusement-facility-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :amusement-facility-ops-coordination/entityId)
+    (:required [:amusement-facility-ops-coordination/entityId :amusement-facility-ops-coordination/bookingCode :amusement-facility-ops-coordination/scheduledStart :amusement-facility-ops-coordination/scheduledEnd :amusement-facility-ops-coordination/guestCount :amusement-facility-ops-coordination/status :amusement-facility-ops-coordination/isConfirmed])
+    (:invariant "Each advisor function must be pure and side-effect-free; the seam aggregates recommendations without mutating state.")
+    (:meaning "Provides a DefaultAdvisor protocol seam over five per-operation advisor functions for operational guidance."))
+
+  (class :amusement-facility-ops-coordination/MaintenanceOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:amusement-facility-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :amusement-facility-ops-coordination/entityId)
+    (:required [:amusement-facility-ops-coordination/entityId :amusement-facility-ops-coordination/orderCode :amusement-facility-ops-coordination/technicianId :amusement-facility-ops-coordination/scheduledDate :amusement-facility-ops-coordination/priority :amusement-facility-ops-coordination/isCompleted :amusement-facility-ops-coordination/completedAt])
+    (:invariant "Ledger entries are immutable once appended; no entry may be modified or deleted after creation.")
+    (:meaning "Append-only audit ledger entry recording every state transition in the coordination system."))
+
+  (class :amusement-facility-ops-coordination/SupplyRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:amusement-facility-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :amusement-facility-ops-coordination/entityId)
+    (:required [:amusement-facility-ops-coordination/entityId :amusement-facility-ops-coordination/requestCode :amusement-facility-ops-coordination/supplyCategory :amusement-facility-ops-coordination/quantity :amusement-facility-ops-coordination/requestedAt :amusement-facility-ops-coordination/isFulfilled :amusement-facility-ops-coordination/fulfilledAt])
+    (:invariant "State transitions must follow defined graph edges; no node may be skipped or executed out of order.")
+    (:meaning "Compiled langgraph-clj StateGraph that orchestrates the multi-step operational workflow for facility coordination."))
+
+  (class :amusement-facility-ops-coordination/GuestLogistics
+    (:extends [:kotoba/Resource])
+    (:implements [:amusement-facility-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :amusement-facility-ops-coordination/entityId)
+    (:required [:amusement-facility-ops-coordination/entityId :amusement-facility-ops-coordination/logisticsCode :amusement-facility-ops-coordination/guestGroupId :amusement-facility-ops-coordination/checkInTime :amusement-facility-ops-coordination/ticketCount :amusement-facility-ops-coordination/wayfindingStatus :amusement-facility-ops-coordination/isActive])
+    (:invariant "All keys must be unique; values must conform to their respective object type schemas.")
+    (:meaning "String-keyed facility and booking directory backed by MemStore with EDN serialization."))
+
+  (class :amusement-facility-ops-coordination/SafetyConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:amusement-facility-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :amusement-facility-ops-coordination/entityId)
+    (:required [:amusement-facility-ops-coordination/entityId :amusement-facility-ops-coordination/flagCode :amusement-facility-ops-coordination/concernType :amusement-facility-ops-coordination/severity :amusement-facility-ops-coordination/reportedAt :amusement-facility-ops-coordination/isEscalated :amusement-facility-ops-coordination/escalatedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A facility, ride, or guest safety concern flag for escalation (not a safety certification or authority override)."))
+
+  (relation :amusement-facility-ops-coordination/venueBookings
+    (:from :amusement-facility-ops-coordination/FacilityVenue)
+    (:to :amusement-facility-ops-coordination/BookingSchedule)
+    (:foreign-key :amusement-facility-ops-coordination/entityId))
+
+  (relation :amusement-facility-ops-coordination/venueMaintenanceOrders
+    (:from :amusement-facility-ops-coordination/FacilityVenue)
+    (:to :amusement-facility-ops-coordination/MaintenanceOrder)
+    (:foreign-key :amusement-facility-ops-coordination/entityId))
+
+  (relation :amusement-facility-ops-coordination/venueSupplyRequests
+    (:from :amusement-facility-ops-coordination/FacilityVenue)
+    (:to :amusement-facility-ops-coordination/SupplyRequest)
+    (:foreign-key :amusement-facility-ops-coordination/entityId))
+
+  (relation :amusement-facility-ops-coordination/venueGuestLogistics
+    (:from :amusement-facility-ops-coordination/FacilityVenue)
+    (:to :amusement-facility-ops-coordination/GuestLogistics)
+    (:foreign-key :amusement-facility-ops-coordination/entityId))
+
+  (relation :amusement-facility-ops-coordination/venueSafetyConcerns
+    (:from :amusement-facility-ops-coordination/FacilityVenue)
+    (:to :amusement-facility-ops-coordination/SafetyConcernFlag)
+    (:foreign-key :amusement-facility-ops-coordination/entityId))
+
+  (action :amusement-facility-ops-coordination/confirm-booking
+    (:target :amusement-facility-ops-coordination/BookingSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Confirms a pending booking schedule, setting isConfirmed to true and updating status."))
+
+  (action :amusement-facility-ops-coordination/complete-maintenance
+    (:target :amusement-facility-ops-coordination/MaintenanceOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a maintenance order as completed and records the completion timestamp."))
+
+  (action :amusement-facility-ops-coordination/fulfill-supply-request
+    (:target :amusement-facility-ops-coordination/SupplyRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a supply request as fulfilled and records the fulfillment timestamp."))
+
+  (action :amusement-facility-ops-coordination/escalate-safety-concern
+    (:target :amusement-facility-ops-coordination/SafetyConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalates a safety concern flag to the safety authority for mandatory review."))
+
+  (action :amusement-facility-ops-coordination/verify-facility-venue
+    (:target :amusement-facility-ops-coordination/FacilityVenue)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a facility venue as verified and records the verification timestamp."))
+
+)
