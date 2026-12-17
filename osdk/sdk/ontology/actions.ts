@@ -1,5 +1,3 @@
-export { completeMaintenance } from './actions/completeMaintenance.js';
-export { confirmBooking } from './actions/confirmBooking.js';
-export { escalateSafetyConcern } from './actions/escalateSafetyConcern.js';
-export { fulfillSupplyRequest } from './actions/fulfillSupplyRequest.js';
-export { verifyFacilityVenue } from './actions/verifyFacilityVenue.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
