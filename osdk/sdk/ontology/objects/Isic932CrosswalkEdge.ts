@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FacilityVenue } from './FacilityVenue.js';
+import type { Isic932ConceptNode } from './Isic932ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BookingSchedule {
+export namespace Isic932CrosswalkEdge {
   export type PropertyKeys =
-    | 'bookingCode'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'guestCount'
-    | 'isConfirmed'
-    | 'scheduledEnd'
-    | 'scheduledStart'
-    | 'status'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly venue: $SingleLinkAccessor<FacilityVenue>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic932ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BookingCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bookingCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +58,15 @@ export namespace BookingSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace BookingSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'GuestCount'
+     *   display name: 'MappingRelation'
      */
-    readonly guestCount: $PropType['integer'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsConfirmed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isConfirmed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStart'
+     *   display name: 'TargetConceptCode'
      */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace BookingSchedule {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BookingSchedule, BookingSchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic932CrosswalkEdge, Isic932CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BookingSchedule.Props = keyof BookingSchedule.Props,
-  > = $Osdk.Instance<BookingSchedule, OPTIONS, K>;
+    K extends keyof Isic932CrosswalkEdge.Props = keyof Isic932CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic932CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BookingSchedule.Props = keyof BookingSchedule.Props,
+    K extends keyof Isic932CrosswalkEdge.Props = keyof Isic932CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BookingSchedule extends $ObjectTypeDefinition {
+export interface Isic932CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BookingSchedule';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic932CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BookingSchedule.ObjectSet;
-    props: BookingSchedule.Props;
-    linksType: BookingSchedule.Links;
-    strictProps: BookingSchedule.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'BookingSchedule';
-    description: 'A scheduled booking for a venue or attraction area within a facility.';
-    displayName: 'Booking Schedule';
+    objectSet: Isic932CrosswalkEdge.ObjectSet;
+    props: Isic932CrosswalkEdge.Props;
+    linksType: Isic932CrosswalkEdge.Links;
+    strictProps: Isic932CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic932CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-932 concepts to external registries.';
+    displayName: 'ISIC-932 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface BookingSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      venue: $ObjectMetadata.Link<FacilityVenue, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic932ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BookingCode'
+       *   display name: 'CanonicalTargetId'
        */
-      bookingCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +193,15 @@ export interface BookingSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +217,33 @@ export interface BookingSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GuestCount'
+       *   display name: 'MappingRelation'
        */
-      guestCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsConfirmed'
+       *   display name: 'OntologyVerificationState'
        */
-      isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStart'
+       *   display name: 'TargetConceptCode'
        */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'TargetSchemeCode'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface BookingSchedule extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.BookingSchedule';
+    rid: 'ri.Isic932CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BookingSchedule = {
+export const Isic932CrosswalkEdge = {
   type: 'object',
-  apiName: 'BookingSchedule',
+  apiName: 'Isic932CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BookingSchedule',
+    rid: 'ri.Isic932CrosswalkEdge',
   },
-} satisfies BookingSchedule & { internalDoNotUseMetadata: { rid: string } } as BookingSchedule;
+} satisfies Isic932CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic932CrosswalkEdge;
